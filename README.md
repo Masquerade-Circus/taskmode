@@ -1,6 +1,6 @@
-# Taskmode
+# TaskMode
 
-**Taskmode lets you decide what happens when async calls overlap.** A `Task` wraps an operation and follows your chosen strategy: keep the latest result, run every call in order, skip new calls while busy, or restart the work. Each task lets you observe its state and request cancellation.
+**TaskMode lets you decide what happens when async calls overlap.** A `Task` wraps an operation and follows your chosen strategy: keep the latest result, run every call in order, skip new calls while busy, or restart the work. Each task lets you observe its state and request cancellation.
 
 ## Quick start: keep the latest search result
 
@@ -37,7 +37,7 @@ The older search in this example ignores the abort signal. The default strategy,
 
 ### Node.js: ESM or CommonJS
 
-Taskmode declares Node.js 22.0.0 or later and uses the runtime's `AbortController`. Import `taskmode` for compiled ESM (`dist/index.mjs`) or use `require("taskmode")` for CommonJS (`dist/index.js`). Both entries have TypeScript declarations.
+TaskMode declares Node.js 22.0.0 or later and uses the runtime's `AbortController`. Import `taskmode` for compiled ESM (`dist/index.mjs`) or use `require("taskmode")` for CommonJS (`dist/index.js`). Both entries have TypeScript declarations.
 
 ```js
 const { Task } = require("taskmode");
@@ -96,7 +96,7 @@ The UMD bundle is `dist/index.min.js`. It supports CommonJS and AMD. In a browse
 - `cancel(): void` signals the current run to abort and sets the state to `cancelled`. With no current run, it does nothing.
 - `reset(): void` signals the current run to abort, restores `idle`, and clears the stored result and error.
 
-Cancellation is cooperative. Pass `signal` to operations that accept it, such as `fetch`, or check it in your handler. Changing the task's state does not force the handler to stop or undo side effects. With `enqueue`, neither `cancel()` nor `reset()` clears waiting calls. Taskmode keeps its state and queue in memory and does not schedule jobs or persist them across restarts.
+Cancellation is cooperative. Pass `signal` to operations that accept it, such as `fetch`, or check it in your handler. Changing the task's state does not force the handler to stop or undo side effects. With `enqueue`, neither `cancel()` nor `reset()` clears waiting calls. TaskMode keeps its state and queue in memory and does not schedule jobs or persist them across restarts.
 
 ## Develop
 
@@ -110,10 +110,10 @@ Cancellation is cooperative. Pass `signal` to operations that accept it, such as
    bun run test
    ```
 
-4. Open a pull request against Taskmode and describe what changed and how you checked it.
+4. Open a pull request against TaskMode and describe what changed and how you checked it.
 
 ## License and origin
 
-Taskmode is licensed under Apache-2.0. See [LICENSE](LICENSE).
+TaskMode is licensed under Apache-2.0. See [LICENSE](LICENSE).
 
 This code was extracted from the Tasks module (`valyrian.js/tasks`) from [Valyrian.js](https://github.com/Masquerade-Circus/valyrian.js) so other frameworks and tools can reuse its execution strategies and task state without the framework.
