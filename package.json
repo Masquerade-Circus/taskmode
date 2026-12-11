@@ -1,6 +1,6 @@
 {
   "name": "taskmode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "In-memory async task strategies, cooperative cancellation, and observable task state.",
   "repository": {
     "type": "git",
