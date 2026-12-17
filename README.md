@@ -37,7 +37,9 @@ The older search in this example ignores the abort signal. The default strategy,
 
 ### Node.js: ESM or CommonJS
 
-TaskMode declares Node.js 22.0.0 or later and uses the runtime's `AbortController`. Import `taskmode` for compiled ESM (`dist/index.mjs`) or use `require("taskmode")` for CommonJS (`dist/index.js`). Both entries have TypeScript declarations.
+The package manifest declares Node.js `>=22.0.0`. The support policy covers only branches in Active LTS or Maintenance LTS, starting with the oldest branch still in LTS that meets the declared minimum. Check the [official Node.js release schedule](https://nodejs.org/en/about/previous-releases#release-schedule) when choosing a version.
+
+TaskMode uses the runtime's `AbortController`. Import `taskmode` for compiled ESM (`dist/index.mjs`) or use `require("taskmode")` for CommonJS (`dist/index.js`). Both entries have TypeScript declarations.
 
 ```js
 const { Task } = require("taskmode");
